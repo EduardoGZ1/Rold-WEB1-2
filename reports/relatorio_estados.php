@@ -1,0 +1,73 @@
+<?php
+require_once '../config/database.php';
+
+$sql = "SELECT * FROM estados ORDER BY uf";
+$stmt = $pdo->query($sql);
+?>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório de Estados</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .back-link {
+            margin-top: 20px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Relatório de Estados</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>UF</th>
+                <th>Nome</th>
+                <th>Data de Cadastro</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php while ($row = $stmt->fetch()): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($row['uf']); ?></td>
+                    <td><?php echo htmlspecialchars($row['nome']); ?></td>
+                    <td><?php echo date('d/m/Y H:i', strtotime($row['created_at'])); ?></td>
+                </tr>
+            <?php endwhile; ?>
+        </tbody>
+    </table>
+
+    <a href="../index.php" class="back-link">Voltar para o início</a>
+</body>
+
+</html>
